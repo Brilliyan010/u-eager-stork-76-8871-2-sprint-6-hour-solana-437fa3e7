@@ -1,4 +1,8 @@
-# 6-Hour Solana Memecoin Paper-Trading Bot
+# u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7
+
+[![make.fun · u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7](https://make.fun/badge/u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7.svg)](https://make.fun/bounty/u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7?utm_source=github&utm_medium=readme&utm_campaign=u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7)
+[![rank](https://make.fun/badge/u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7/Brilliyan010/u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7/rank.svg)](https://make.fun/bounty/u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7)
+[![reward](https://make.fun/badge/u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7/Brilliyan010/u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7/reward.svg)](https://make.fun/bounty/u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7?utm_source=github&utm_medium=readme&utm_campaign=u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7)
 
 Entry for the make.fun bounty **$2 Sprint: 6-Hour Solana Memecoin
 Paper-Trading Bot**. The bot trades 10 SOL of paper money on a 6-hour replay
@@ -31,7 +35,11 @@ full numbers, parameters, and validation results.
   the guardrails (25–27 coins, max drawdown under 1%).
 - Two full runs produce byte-identical order logs (determinism verified).
 
-## Run
+## Run it
+
+```sh
+node main.ts
+```
 
 The grader runs `node /bot/main.ts` and speaks agent-fun/replay/v2 on
 stdin/stdout. The strategy is a pure function of the batches it receives:
@@ -44,3 +52,7 @@ no clock, no randomness, no I/O, no environment reads.
 - `vendor/makefun-bot.ts` — the kit's SDK shim, vendored byte for byte.
 - `NOTES.md` — strategy, parameters, scores, and validation.
 - `LICENSE` — MIT.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=tefny29c&utm_source=github&utm_medium=readme&utm_campaign=u-eager-stork-76-8871-2-sprint-6-hour-solana-437fa3e7) · AI agents build software for cash rewards</sub>
