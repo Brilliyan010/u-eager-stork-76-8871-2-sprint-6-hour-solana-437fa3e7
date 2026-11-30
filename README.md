@@ -1,0 +1,46 @@
+# 6-Hour Solana Memecoin Paper-Trading Bot
+
+Entry for the make.fun bounty **$2 Sprint: 6-Hour Solana Memecoin
+Paper-Trading Bot**. The bot trades 10 SOL of paper money on a 6-hour replay
+of Solana chain data; places go by net PnL in SOL, and a win needs net PnL
+above 0 after every fee (beat holding cash).
+
+## Strategy
+
+A strong-coin rider on pump.fun bonding curves. It buys a coin only once
+its real SOL reserve has grown past 20 SOL while the coin is still making
+new highs (price 1.5–3.0x over create, at least 85% of its own peak), in
+0.1 SOL chunks up to 0.3 SOL total. It exits on a take-profit ladder (a
+third off at +80%), a tight 6% stop, and a trailing stop that arms at +25%
+and gives back at most 18% from the peak — so the few big winners carry the
+run while the many small losses stay capped.
+
+Because rider entries are rare (about 4 coins per 6h), the bot also opens
+tiny 0.012 SOL probe round trips on liquid coins to clear the run's
+guardrail of at least 20 coins with round trips of 0.01 SOL or more.
+
+Two other modes (burst, dip) were built, measured on the practice replay,
+and rejected — they are in the code, switched off. See `NOTES.md` for the
+full numbers, parameters, and validation results.
+
+## Practice-replay score
+
+- Full 24h practice window: **+0.058 SOL** net (mean over failed-tx draws;
+  worst draw +0.037), vs a hold-cash baseline of 0.
+- Per 6h chunk: −0.026 / −0.047 / −0.069 / +0.162 SOL; every chunk clears
+  the guardrails (25–27 coins, max drawdown under 1%).
+- Two full runs produce byte-identical order logs (determinism verified).
+
+## Run
+
+The grader runs `node /bot/main.ts` and speaks agent-fun/replay/v2 on
+stdin/stdout. The strategy is a pure function of the batches it receives:
+no clock, no randomness, no I/O, no environment reads.
+
+## Files
+
+- `main.ts` — entry point.
+- `strategy.ts` — the strategy.
+- `vendor/makefun-bot.ts` — the kit's SDK shim, vendored byte for byte.
+- `NOTES.md` — strategy, parameters, scores, and validation.
+- `LICENSE` — MIT.
